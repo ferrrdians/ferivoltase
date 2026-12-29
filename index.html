@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- PENGATURAN SEO AGAR MUNCUL DI GOOGLE -->
+  <title>Feri Voltase | Jasa Instalasi Listrik, Panel &amp; IoT Banda Aceh</title>
+  <meta name="description" content="Feri Voltase (Insinyur Jalanan) melayani jasa instalasi listrik rumah &amp; gedung, perbaikan korsleting, perakitan panel listrik, Smart Home &amp; IoT, serta gambar kerja wiring di Banda Aceh &amp; sekitarnya.">
+  <meta name="keywords" content="Feri Voltase, tukang listrik Banda Aceh, instalasi listrik, perbaikan korsleting, panel listrik, Smart Home IoT, gambar kerja listrik">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Feri Voltase | Jasa Kelistrikan &amp; IoT">
+  <meta property="og:description" content="Solusi instalasi listrik, perbaikan korsleting, perakitan panel, dan Smart Home &amp; IoT. Pesan langsung online!">
+  <meta property="og:type" content="website">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    .swal2-input, .swal2-select, .swal2-textarea {
+      background-color: #020617 !important;
+      color: #f1f5f9 !important;
+      border: 1px solid #334155 !important;
+      font-size: 0.875rem !important;
+      border-radius: 0.75rem !important;
+      width: 100% !important;
+      margin: 0.4rem 0 !important;
+      box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased">
+
+  <!-- GLOBAL LOADING OVERLAY -->
+  <div id="loadingOverlay" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex-col items-center justify-center">
+    <div class="w-12 h-12 border-4 border-amber-400 border-t-transparent rounded-full animate-spin mb-3"></div>
+    <p id="loadingText" class="text-amber-400 font-medium text-sm">Memproses...</p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TAMPILAN 1: KHUSUS PELANGGAN (TANPA LOGIN)                            -->
+  <!-- ===================================================================== -->
+  <div id="customerApp" class="min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800">
+      <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+        <button onclick="switchCustomerTab('beranda')" class="flex items-center gap-2.5 text-left">
+          <div class="p-1.5 bg-amber-400 rounded-lg text-slate-950 shadow">
+            <i data-lucide="zap" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="font-extrabold text-base leading-none block">Feri <span class="text-amber-400">Voltase</span></span>
+            <span class="text-[10px] text-slate-400 block">Insinyur Jalanan</span>
+          </div>
+        </button>
+
+        <!-- Navigasi Desktop / Web (Tetap Sama) -->
+        <nav class="hidden sm:flex items-center gap-1 bg-slate-950/80 p-1 rounded-xl border border-slate-800 text-xs font-medium">
+          <button onclick="switchCustomerTab('beranda')" data-ctab="beranda" class="cust-nav px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold transition">Beranda</button>
+          <button onclick="switchCustomerTab('jasa')" data-ctab="jasa" class="cust-nav px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition">Pesan Jasa</button>
+          <button onclick="switchCustomerTab('lacak')" data-ctab="lacak" class="cust-nav px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition">Cek Pesanan</button>
+          <button onclick="switchCustomerTab('portofolio')" data-ctab="portofolio" class="cust-nav px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition">Portofolio</button>
+        </nav>
+      </div>
+
+      <!-- Navigasi Android / HP (Dipindah ke Atas) -->
+      <nav class="sm:hidden border-t border-slate-800/80 px-2 py-2 flex items-center gap-1.5 overflow-x-auto text-xs">
+        <button onclick="switchCustomerTab('beranda')" data-cmob="beranda" class="cust-mob flex-1 flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold whitespace-nowrap transition">
+          <i data-lucide="home" class="w-3.5 h-3.5"></i><span>Beranda</span>
+        </button>
+        <button onclick="switchCustomerTab('jasa')" data-cmob="jasa" class="cust-mob flex-1 flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-950/70 text-slate-300 whitespace-nowrap transition">
+          <i data-lucide="wrench" class="w-3.5 h-3.5"></i><span>Pesan</span>
+        </button>
+        <button onclick="switchCustomerTab('lacak')" data-cmob="lacak" class="cust-mob flex-1 flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-950/70 text-slate-300 whitespace-nowrap transition">
+          <i data-lucide="search" class="w-3.5 h-3.5"></i><span>Cek</span>
+        </button>
+        <button onclick="switchCustomerTab('portofolio')" data-cmob="portofolio" class="cust-mob flex-1 flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-950/70 text-slate-300 whitespace-nowrap transition">
+          <i data-lucide="folder-kanban" class="w-3.5 h-3.5"></i><span>Portofolio</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 pb-10 space-y-6">
+
+      <!-- Tab Pelanggan: Beranda -->
+      <section id="ctab-beranda" class="ctab-content space-y-6">
+        <div class="rounded-3xl bg-gradient-to-br from-amber-500/20 via-slate-900 to-slate-950 border border-amber-400/40 p-6 md:p-10 flex flex-col md:flex-row items-center gap-7 shadow-xl">
+          <div class="w-40 h-40 md:w-48 md:h-48 flex-shrink-0 rounded-2xl overflow-hidden border-2 border-amber-400 bg-amber-400 shadow-lg flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/d/1p4_LgC12CtAe4wblED7e15aSTPcNXgkJ" alt="Logo Feri Voltase" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div style="display:none;" class="flex-col items-center justify-center text-slate-950 p-3 text-center">
+              <i data-lucide="zap" class="w-12 h-12 mb-1"></i>
+              <span class="font-black text-base leading-tight">FERI VOLTASE</span>
+              <span class="text-xs font-bold">Insinyur Jalanan</span>
+            </div>
+          </div>
+
+          <div class="text-center md:text-left flex-1">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold bg-amber-400/20 text-amber-300 px-3 py-1 rounded-full mb-3">
+              <i data-lucide="zap" class="w-3.5 h-3.5"></i> Feri Voltase • Insinyur Jalanan
+            </span>
+            <h1 class="text-2xl md:text-4xl font-extrabold text-white leading-tight mb-3">
+              <span id="heroJudul">Solusi Kelistrikan &amp;</span>
+              <span id="heroJudulAksen" class="text-amber-400">Otomasi IoT</span>
+            </h1>
+            <p id="heroDeskripsi" class="text-slate-300 text-sm md:text-base leading-relaxed mb-5">
+              Melayani instalasi listrik rumah &amp; gedung, perbaikan/troubleshooting korsleting, perakitan panel listrik, pemasangan sistem Smart Home &amp; IoT, serta pembuatan gambar kerja (wiring diagram) yang rapi, aman, dan terpercaya.
+            </p>
+            <div class="flex flex-wrap justify-center md:justify-start gap-3">
+              <button onclick="switchCustomerTab('jasa')" class="flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm transition">
+                <i data-lucide="wrench" class="w-4 h-4"></i> Pesan Jasa Sekarang
+              </button>
+              <button onclick="switchCustomerTab('lacak')" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition border border-slate-700">
+                <i data-lucide="search" class="w-4 h-4"></i> Cek Status Pesanan
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex items-start gap-3">
+            <div class="p-2 bg-amber-400/15 text-amber-400 rounded-xl"><i data-lucide="map-pin" class="w-5 h-5"></i></div>
+            <div>
+              <h3 class="font-bold text-xs uppercase text-slate-400">Area Layanan</h3>
+              <p id="infoArea" class="text-sm font-semibold text-white mt-0.5">Banda Aceh &amp; Sekitarnya</p>
+            </div>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex items-start gap-3">
+            <div class="p-2 bg-sky-400/15 text-sky-400 rounded-xl"><i data-lucide="clock" class="w-5 h-5"></i></div>
+            <div>
+              <h3 class="font-bold text-xs uppercase text-slate-400">Jam Operasional</h3>
+              <p id="infoJam" class="text-sm font-semibold text-white mt-0.5">Senin – Sabtu, 08.00 – 18.00 WIB</p>
+            </div>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex items-start gap-3">
+            <div class="p-2 bg-emerald-400/15 text-emerald-400 rounded-xl"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+            <div>
+              <h3 class="font-bold text-xs uppercase text-slate-400">Garansi Pekerjaan</h3>
+              <p id="infoGaransi" class="text-sm font-semibold text-white mt-0.5">Garansi pengerjaan hingga 30 hari.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 md:p-6">
+          <div class="mb-4">
+            <h2 class="text-lg font-bold text-white">Daftar Layanan &amp; Estimasi Biaya</h2>
+            <p class="text-xs text-slate-400">Harga final menyesuaikan hasil survei lokasi dan kebutuhan material.</p>
+          </div>
+          <div id="custLayananContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+            <div class="col-span-full text-center text-slate-400 py-4">Memuat daftar layanan...</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 md:p-6 space-y-3">
+          <h2 class="text-lg font-bold text-white">Pertanyaan Umum (FAQ)</h2>
+          <div id="custFaqContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="col-span-full text-center text-slate-400 py-3">Memuat FAQ...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab Pelanggan: Form Pesan Jasa -->
+      <section id="ctab-jasa" class="ctab-content hidden">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-2xl mx-auto">
+          <h2 class="text-xl font-bold mb-1 flex items-center gap-2"><i data-lucide="wrench" class="w-5 h-5 text-amber-400"></i> Form Pemesanan Jasa</h2>
+          <p class="text-xs text-slate-400 mb-5">Pemesanan langsung tanpa login. Anda akan mendapatkan Order ID untuk memantau progres.</p>
+          <form id="formOrder" onsubmit="handleOrderSubmit(event)" class="space-y-4">
+            <input type="text" id="ordWebsite" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="text-xs text-slate-300 font-medium block mb-1">Nama Lengkap *</label>
+                <input type="text" id="ordNama" required minlength="2" placeholder="Nama Anda" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:border-amber-400 focus:outline-none">
+              </div>
+              <div>
+                <label class="text-xs text-slate-300 font-medium block mb-1">No. WhatsApp *</label>
+                <input type="tel" id="ordWA" required pattern="[0-9+]{9,15}" placeholder="08123456789" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:border-amber-400 focus:outline-none">
+              </div>
+            </div>
+            <div>
+              <label class="text-xs text-slate-300 font-medium block mb-1">Jenis Layanan *</label>
+              <select id="ordLayanan" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:border-amber-400 focus:outline-none">
+                <option value="Instalasi Titik Listrik">Instalasi Titik Listrik</option>
+                <option value="Perbaikan / Korsleting">Perbaikan / Korsleting</option>
+                <option value="Perakitan Panel Listrik">Perakitan Panel Listrik</option>
+                <option value="Smart Home & IoT">Smart Home &amp; IoT</option>
+                <option value="Gambar Kerja & Wiring">Gambar Kerja &amp; Wiring</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-slate-300 font-medium block mb-1">Alamat Lokasi *</label>
+              <textarea id="ordAlamat" rows="2" required minlength="5" placeholder="Alamat lengkap lokasi pengerjaan" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:border-amber-400 focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="text-xs text-slate-300 font-medium block mb-1">Deskripsi Keluhan / Kebutuhan *</label>
+              <textarea id="ordKeluhan" rows="3" required minlength="5" placeholder="Jelaskan kendala atau spesifikasi proyek" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:border-amber-400 focus:outline-none"></textarea>
+            </div>
+            <button type="submit" id="btnSubmitOrder" class="w-full bg-amber-400 hover:bg-amber-300 disabled:opacity-50 text-slate-950 font-bold py-3 rounded-xl text-sm transition flex justify-center items-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i> Kirim Pesanan Jasa
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Tab Pelanggan: Cek Status Pesanan -->
+      <section id="ctab-lacak" class="ctab-content hidden">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-xl mx-auto space-y-4">
+          <div>
+            <h2 class="text-xl font-bold flex items-center gap-2"><i data-lucide="search" class="w-5 h-5 text-amber-400"></i> Cek Status Pesanan</h2>
+            <p class="text-xs text-slate-400 mt-1">Masukkan Order ID yang Anda terima setelah mengirim pesanan.</p>
+          </div>
+          <form onsubmit="handleTrackOrder(event)" class="flex gap-2">
+            <input type="text" id="trackOrderId" required placeholder="Contoh: ORD-20261229-1234" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm uppercase focus:border-amber-400 focus:outline-none">
+            <button type="submit" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-5 rounded-xl text-sm transition">Cek</button>
+          </form>
+          <div id="trackResult" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-4 text-sm space-y-1.5"></div>
+        </div>
+      </section>
+
+      <!-- Tab Pelanggan: Portofolio & Gambar Kerja -->
+      <section id="ctab-portofolio" class="ctab-content hidden space-y-5">
+        <div class="flex flex-wrap gap-2 items-center justify-between">
+          <div>
+            <h2 class="text-xl font-bold flex items-center gap-2"><i data-lucide="folder-kanban" class="w-5 h-5 text-emerald-400"></i> Portofolio &amp; Gambar Kerja</h2>
+            <p class="text-xs text-slate-400">Dokumentasi proyek dan contoh skema kelistrikan publik.</p>
+          </div>
+          <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800 text-xs">
+            <button onclick="toggleCustomerGallery('portfolio')" id="btnGalPortfolio" class="px-3.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold">Portofolio</button>
+            <button onclick="toggleCustomerGallery('drawings')" id="btnGalDrawings" class="px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white">Gambar Kerja</button>
+          </div>
+        </div>
+        <div id="custGalleryContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+    </main>
+
+    <!-- Footer Kontak + Logo SVG WA & IG + Trigger Rahasia Admin -->
+    <footer class="border-t border-slate-800 bg-slate-900/70">
+      <div class="max-w-5xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-left select-none">
+          <p onclick="handleSecretAdminTrigger()" class="font-bold text-sm text-white cursor-default">© Feri <span class="text-amber-400">Voltase</span> — Insinyur Jalanan</p>
+          <p class="text-xs text-slate-400">Hubungi kami langsung melalui WhatsApp Bisnis &amp; Instagram:</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a id="footerLinkWA" href="https://wa.me/message/2ETKADMNHBW6O1" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/40 px-4 py-2 rounded-xl transition group">
+            <div class="w-9 h-9 rounded-lg bg-[#25D366] text-white flex items-center justify-center shadow flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5 fill-current" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.14c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.55-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.08-.39-.12-.56.12-.17.25-.64.8-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.06s.88 2.39 1 2.55c.12.17 1.74 2.66 4.21 3.73.59.25 1.05.4 1.4.51.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29z"/>
+              </svg>
+            </div>
+            <div class="text-left">
+              <span class="block text-[10px] text-emerald-300 font-semibold uppercase leading-tight">WA Bisnis</span>
+              <span id="footerTextWA" class="block text-sm font-bold text-white group-hover:text-emerald-300 leading-tight">Chat WhatsApp</span>
+            </div>
+          </a>
+
+          <a id="footerLinkIG" href="https://www.instagram.com/ferrvoltase_" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 bg-pink-600/15 hover:bg-pink-600/25 border border-pink-500/40 px-4 py-2 rounded-xl transition group">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white flex items-center justify-center shadow flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </div>
+            <div class="text-left">
+              <span class="block text-[10px] text-pink-300 font-semibold uppercase leading-tight">Instagram</span>
+              <span id="footerTextIG" class="block text-sm font-bold text-white group-hover:text-pink-300 leading-tight">@ferrvoltase_</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TAMPILAN 2: KHUSUS DASHBOARD ADMIN                                    -->
+  <!-- ===================================================================== -->
+  <div id="adminApp" class="hidden min-h-screen bg-slate-950">
+
+    <aside class="hidden md:flex flex-col fixed top-0 left-0 h-full w-64 bg-slate-900 border-r border-slate-800 z-40">
+      <div class="p-5 border-b border-slate-800 flex items-center gap-3">
+        <div class="p-2 bg-emerald-500 rounded-xl text-slate-950">
+          <i data-lucide="shield-check" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h2 class="font-bold text-base leading-none text-white">Admin Panel</h2>
+          <p class="text-[11px] text-emerald-400 mt-1">Feri Voltase Control</p>
+        </div>
+      </div>
+
+      <nav class="flex-1 p-3 space-y-1 text-sm">
+        <button onclick="switchAdminTab('ringkasan')" data-atab="ringkasan" class="admin-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-emerald-500/15 text-emerald-400 font-semibold">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Keuangan
+        </button>
+        <button onclick="switchAdminTab('orders')" data-atab="orders" class="admin-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition">
+          <i data-lucide="clipboard-list" class="w-4 h-4"></i> Pesanan &amp; Invoice
+        </button>
+        <button onclick="switchAdminTab('konten')" data-atab="konten" class="admin-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition">
+          <i data-lucide="folder-plus" class="w-4 h-4"></i> Konten Web
+        </button>
+        <button onclick="switchAdminTab('iot')" data-atab="iot" class="admin-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition">
+          <i data-lucide="cpu" class="w-4 h-4"></i> Kontrol IoT
+        </button>
+        <button onclick="switchAdminTab('settings')" data-atab="settings" class="admin-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition">
+          <i data-lucide="settings" class="w-4 h-4"></i> Pengaturan
+        </button>
+      </nav>
+
+      <div class="p-4 border-t border-slate-800 space-y-2">
+        <button onclick="previewCustomerView()" class="w-full flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium py-2 rounded-xl transition">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Lihat Web Pelanggan
+        </button>
+        <button onclick="handleLogout()" class="w-full flex items-center justify-center gap-2 bg-rose-600/20 hover:bg-rose-600 text-rose-400 hover:text-white text-xs font-semibold py-2 rounded-xl transition">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Logout Admin
+        </button>
+      </div>
+    </aside>
+
+    <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800">
+      <div class="px-4 py-3 flex items-center justify-between">
+        <div class="md:ml-64 flex items-center gap-2">
+          <span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-[10px] font-bold uppercase">Mode Admin</span>
+          <span id="adminHeaderName" class="text-xs text-slate-300 font-medium hidden sm:inline">Admin Feri Voltase</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="loadAdminDashboard()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh
+          </button>
+          <button onclick="handleLogout()" class="md:hidden bg-rose-600/20 text-rose-400 text-xs font-bold px-3 py-1.5 rounded-lg">Logout</button>
+        </div>
+      </div>
+
+      <!-- Navigasi Admin Android / HP (Dipindah ke Atas) -->
+      <nav class="md:hidden border-t border-slate-800/80 px-2 py-2 flex items-center gap-1.5 overflow-x-auto text-[11px]">
+        <button onclick="switchAdminTab('ringkasan')" data-amob="ringkasan" class="admin-mob flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold whitespace-nowrap">
+          <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i><span>Keuangan</span>
+        </button>
+        <button onclick="switchAdminTab('orders')" data-amob="orders" class="admin-mob flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-950/70 text-slate-300 whitespace-nowrap">
+          <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i><span>Pesanan</span>
+        </button>
+        <button onclick="switchAdminTab('konten')" data-amob="konten" class="admin-mob flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-950/70 text-slate-300 whitespace-nowrap">
+          <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i><span>Konten</span>
+        </button>
+        <button onclick="switchAdminTab('iot')" data-amob="iot" class="admin-mob flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-950/70 text-slate-300 whitespace-nowrap">
+          <i data-lucide="cpu" class="w-3.5 h-3.5"></i><span>IoT</span>
+        </button>
+        <button onclick="switchAdminTab('settings')" data-amob="settings" class="admin-mob flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-950/70 text-slate-300 whitespace-nowrap">
+          <i data-lucide="settings" class="w-3.5 h-3.5"></i><span>Setelan</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="md:ml-64 p-4 md:p-6 pb-8 max-w-6xl mx-auto space-y-6">
+
+      <!-- Admin Tab 1: Keuangan -->
+      <section id="atab-ringkasan" class="atab-content space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-xl font-bold text-white">Ringkasan Keuangan &amp; Arus Kas</h2>
+          <button onclick="openTrxModal()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold px-4 py-2 rounded-xl flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-4 h-4"></i> Catat Transaksi
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
+            <p class="text-xs text-slate-400">Total Pemasukan</p>
+            <h3 id="statMasuk" class="text-2xl font-bold text-emerald-400 mt-1">Rp 0</h3>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
+            <p class="text-xs text-slate-400">Total Pengeluaran</p>
+            <h3 id="statKeluar" class="text-2xl font-bold text-rose-400 mt-1">Rp 0</h3>
+          </div>
+          <div class="bg-slate-900 border border-amber-400/30 p-5 rounded-2xl">
+            <p class="text-xs text-slate-400">Saldo / Laba Bersih</p>
+            <h3 id="statSaldo" class="text-2xl font-bold text-amber-400 mt-1">Rp 0</h3>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+          <h3 class="font-bold text-sm mb-3">Riwayat Arus Kas</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs whitespace-nowrap">
+              <thead class="text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="py-2 pr-4">ID</th>
+                  <th class="py-2 pr-4">Tanggal</th>
+                  <th class="py-2 pr-4">Tipe</th>
+                  <th class="py-2 pr-4">Kategori</th>
+                  <th class="py-2 pr-4">Nominal</th>
+                  <th class="py-2 pr-4">Nota</th>
+                  <th class="py-2 pr-4">Keterangan</th>
+                  <th class="py-2">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminKeuanganBody" class="divide-y divide-slate-800/60"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin Tab 2: Pesanan & Riwayat Invoice -->
+      <section id="atab-orders" class="atab-content hidden space-y-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+          <h2 class="text-base font-bold text-white mb-3">Daftar Pesanan Masuk</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs whitespace-nowrap">
+              <thead class="text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="py-2 pr-4">Order ID</th>
+                  <th class="py-2 pr-4">Pelanggan &amp; WA</th>
+                  <th class="py-2 pr-4">Layanan &amp; Alamat</th>
+                  <th class="py-2 pr-4">Status</th>
+                  <th class="py-2">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersBody" class="divide-y divide-slate-800/60"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+          <h2 class="text-base font-bold text-amber-400 mb-3">Riwayat Invoice PDF</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs whitespace-nowrap">
+              <thead class="text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="py-2 pr-4">Invoice ID</th>
+                  <th class="py-2 pr-4">Order ID</th>
+                  <th class="py-2 pr-4">Pelanggan</th>
+                  <th class="py-2 pr-4">Total</th>
+                  <th class="py-2 pr-4">Status Bayar</th>
+                  <th class="py-2">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminInvoicesBody" class="divide-y divide-slate-800/60"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin Tab 3: Konten Web -->
+      <section id="atab-konten" class="atab-content hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-white">Kelola Konten Website</h2>
+            <p class="text-xs text-slate-400">Atur Layanan &amp; Harga, FAQ, Portofolio (JPG/PNG), dan Gambar Kerja (JPG/PNG/PDF).</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openLayananFormModal()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+              <i data-lucide="list-plus" class="w-4 h-4"></i> Tambah Layanan
+            </button>
+            <button onclick="openFaqFormModal()" class="bg-violet-500 hover:bg-violet-400 text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+              <i data-lucide="help-circle" class="w-4 h-4"></i> Tambah FAQ
+            </button>
+            <button onclick="openAddPortfolioModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+              <i data-lucide="upload" class="w-4 h-4"></i> Upload Portofolio
+            </button>
+            <button onclick="openAddDrawingModal()" class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+              <i data-lucide="upload" class="w-4 h-4"></i> Upload Skema
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+          <h3 class="font-bold text-sm text-emerald-400 mb-3">Daftar Layanan &amp; Estimasi Biaya</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs whitespace-nowrap">
+              <thead class="text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="py-2 pr-4">Urut</th>
+                  <th class="py-2 pr-4">Nama Layanan</th>
+                  <th class="py-2 pr-4">Estimasi Harga</th>
+                  <th class="py-2 pr-4">Deskripsi</th>
+                  <th class="py-2">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminLayananBody" class="divide-y divide-slate-800/60"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+          <h3 class="font-bold text-sm text-violet-400 mb-3">Daftar Pertanyaan Umum (FAQ)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs whitespace-nowrap">
+              <thead class="text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="py-2 pr-4">Urut</th>
+                  <th class="py-2 pr-4">Pertanyaan</th>
+                  <th class="py-2 pr-4">Jawaban</th>
+                  <th class="py-2">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminFaqBody" class="divide-y divide-slate-800/60"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+          <h3 class="font-bold text-sm text-amber-400 mb-3">Daftar Portofolio Proyek</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs whitespace-nowrap">
+              <thead class="text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="py-2 pr-4">ID</th>
+                  <th class="py-2 pr-4">Judul Proyek</th>
+                  <th class="py-2 pr-4">Kategori</th>
+                  <th class="py-2 pr-4">File</th>
+                  <th class="py-2">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminPortfolioBody" class="divide-y divide-slate-800/60"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+          <h3 class="font-bold text-sm text-sky-400 mb-3">Daftar Gambar Kerja / Skema</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs whitespace-nowrap">
+              <thead class="text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="py-2 pr-4">ID</th>
+                  <th class="py-2 pr-4">Judul Gambar</th>
+                  <th class="py-2 pr-4">Kategori</th>
+                  <th class="py-2 pr-4">Akses</th>
+                  <th class="py-2 pr-4">File</th>
+                  <th class="py-2">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminDrawingsBody" class="divide-y divide-slate-800/60"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin Tab 4: Kontrol IoT -->
+      <section id="atab-iot" class="atab-content hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-xl font-bold text-white flex items-center gap-2"><i data-lucide="cpu" class="w-5 h-5 text-sky-400"></i> Kontrol &amp; Kelola IoT</h2>
+          <button onclick="openIoTFormModal()" class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold px-4 py-2 rounded-xl flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-4 h-4"></i> Tambah Perangkat
+          </button>
+        </div>
+        <div id="iotContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- Admin Tab 5: Pengaturan -->
+      <section id="atab-settings" class="atab-content hidden space-y-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-2xl">
+          <h2 class="text-lg font-bold text-white mb-4">Pengaturan Website, Hero &amp; Kontak</h2>
+          <form onsubmit="handleSaveSettings(event)" class="space-y-3.5 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs text-slate-400 block mb-1">Link / No. WA Bisnis</label>
+                <input id="cfgWA" type="text" required placeholder="https://wa.me/message/..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
+              </div>
+              <div>
+                <label class="text-xs text-slate-400 block mb-1">Username Instagram</label>
+                <input id="cfgIGUser" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
+              </div>
+            </div>
+            <div>
+              <label class="text-xs text-slate-400 block mb-1">Link Profil Instagram</label>
+              <input id="cfgIGUrl" type="url" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
+            </div>
+            <div>
+              <label class="text-xs text-slate-400 block mb-1">Email Notifikasi Pesanan Baru</label>
+              <input id="cfgEmailNotif" type="email" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs text-slate-400 block mb-1">Area Layanan</label>
+                <input id="cfgArea" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
+              </div>
+              <div>
+                <label class="text-xs text-slate-400 block mb-1">Jam Operasional</label>
+                <input id="cfgJam" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
+              </div>
+            </div>
+            <div>
+              <label class="text-xs text-slate-400 block mb-1">Keterangan Garansi</label>
+              <input id="cfgGaransi" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
+            </div>
+            <div class="pt-3 border-t border-slate-800 space-y-3">
+              <p class="text-xs font-bold text-amber-400">Teks Bagian Hero Beranda</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="text-xs text-slate-400 block mb-1">Judul Hero (Putih)</label>
+                  <input id="cfgHeroJudul" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
+                </div>
+                <div>
+                  <label class="text-xs text-slate-400 block mb-1">Judul Aksen (Kuning)</label>
+                  <input id="cfgHeroAksen" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
+                </div>
+              </div>
+              <div>
+                <label class="text-xs text-slate-400 block mb-1">Deskripsi Utama Hero</label>
+                <textarea id="cfgHeroDesc" rows="3" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2"></textarea>
+              </div>
+            </div>
+            <button type="submit" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-xs transition">Simpan Pengaturan</button>
+          </form>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-2xl">
+          <h2 class="text-lg font-bold text-amber-400 mb-4">Ubah Password / Email Admin</h2>
+          <form onsubmit="handleChangePassword(event)" class="space-y-3.5 text-sm">
+            <div>
+              <label class="text-xs text-slate-400 block mb-1">Email Admin Baru (opsional)</label>
+              <input id="pwdNewEmail" type="email" placeholder="Biarkan kosong jika tidak diganti" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs text-slate-400 block mb-1">Password Lama *</label>
+                <input id="pwdOld" type="password" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
+              </div>
+              <div>
+                <label class="text-xs text-slate-400 block mb-1">Password Baru (min. 8 karakter) *</label>
+                <input id="pwdNew" type="password" required minlength="8" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
+              </div>
+            </div>
+            <button type="submit" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-xs transition">Perbarui Password</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT CONTROLLER (FETCH API KE GOOGLE APPS SCRIPT)               -->
+  <!-- ===================================================================== -->
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzo9as0w2W8qcPR_4Z_kAaonHfAqnKQFvdixHfbcS1HFHWLxwkvKcZb5dIlbK9rCcjayw/exec';
+
+    async function callApi(action, ...args) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, args })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    }
+
+    const state = {
+      token: localStorage.getItem('fv_token') || null,
+      user: JSON.parse(localStorage.getItem('fv_user') || 'null'),
+      bootstrap: { settings: {}, portfolio: [], drawings: [], layanan: [], faq: [] },
+      adminData: { orders: [], keuangan: [], invoices: [], portfolio: [], drawings: [], iot: [], layanan: [], faq: [], settings: {} },
+      custGalleryMode: 'portfolio',
+      secretClickCount: 0,
+      secretTimer: null
+    };
+
+    let selectedUploadFile = null;
+
+    const esc = (str) => String(str === undefined || str === null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+    const safeUrl = (url) => {
+      const s = String(url || '').trim();
+      return (s.startsWith('https://') || s.startsWith('http://')) ? esc(s) : '#';
+    };
+
+    const showLoad = (txt = 'Memproses...') => {
+      document.getElementById('loadingText').innerText = txt;
+      const o = document.getElementById('loadingOverlay');
+      o.classList.remove('hidden');
+      o.classList.add('flex');
+    };
+    const hideLoad = () => {
+      const o = document.getElementById('loadingOverlay');
+      o.classList.add('hidden');
+      o.classList.remove('flex');
+    };
+
+    const swalDark = Swal.mixin({
+      background: '#0f172a', color: '#f1f5f9',
+      confirmButtonColor: '#fbbf24', cancelButtonColor: '#334155'
+    });
+
+    const handleFailure = (err) => {
+      hideLoad();
+      swalDark.fire('Koneksi Server Gagal', err?.message || 'Pastikan deployment Apps Script sudah disetel ke "Siapa saja" dan Versi baru.', 'error');
+    };
+
+    const fmtRp = (num) => 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      const params = new URLSearchParams(window.location.search);
+
+      if (state.token && state.user && state.user.role === 'ADMIN') {
+        showAdminView();
+      } else {
+        showCustomerView();
+        if (params.get('mode') === 'admin') openLoginModal();
+      }
+    });
+
+    function showCustomerView() {
+      document.getElementById('customerApp').classList.remove('hidden');
+      document.getElementById('adminApp').classList.add('hidden');
+      loadBootstrapData();
+    }
+
+    function showAdminView() {
+      document.getElementById('customerApp').classList.add('hidden');
+      document.getElementById('adminApp').classList.remove('hidden');
+      document.getElementById('adminHeaderName').innerText = state.user?.nama || 'Admin Feri Voltase';
+      loadAdminDashboard();
+    }
+
+    function previewCustomerView() {
+      showCustomerView();
+      swalDark.fire({
+        icon: 'info',
+        title: 'Melihat Web Pelanggan',
+        text: 'Klik teks "© Feri Voltase" di footer 3x untuk kembali ke Panel Admin.',
+        timer: 2500,
+        showConfirmButton: false
+      });
+    }
+
+    function handleSecretAdminTrigger() {
+      state.secretClickCount++;
+      clearTimeout(state.secretTimer);
+      if (state.secretClickCount >= 3) {
+        state.secretClickCount = 0;
+        if (state.token && state.user?.role === 'ADMIN') showAdminView();
+        else openLoginModal();
+      } else {
+        state.secretTimer = setTimeout(() => { state.secretClickCount = 0; }, 1000);
+      }
+    }
+
+    function switchCustomerTab(tab) {
+      document.querySelectorAll('.ctab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`ctab-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.cust-nav').forEach(btn => {
+        btn.className = btn.dataset.ctab === tab
+          ? 'cust-nav px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold transition'
+          : 'cust-nav px-3 py-1.5 rounded-lg text-slate-300 hover:text-white transition';
+      });
+      document.querySelectorAll('.cust-mob').forEach(btn => {
+        btn.className = btn.dataset.cmob === tab
+          ? 'cust-mob flex-1 flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold whitespace-nowrap transition'
+          : 'cust-mob flex-1 flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-950/70 text-slate-300 whitespace-nowrap transition';
+      });
+      if (tab === 'portofolio') renderCustomerGallery();
+    }
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.atab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`atab-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.admin-nav').forEach(btn => {
+        btn.className = btn.dataset.atab === tab
+          ? 'admin-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-emerald-500/15 text-emerald-400 font-semibold'
+          : 'admin-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition';
+      });
+      document.querySelectorAll('.admin-mob').forEach(btn => {
+        btn.className = btn.dataset.amob === tab
+          ? 'admin-mob flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold whitespace-nowrap'
+          : 'admin-mob flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-950/70 text-slate-300 whitespace-nowrap';
+      });
+    }
+
+    async function loadBootstrapData() {
+      try {
+        const res = await callApi('getPublicBootstrapData');
+        if (!res || !res.success) return;
+        state.bootstrap = res.data || { settings: {}, portfolio: [], drawings: [], layanan: [], faq: [] };
+        const s = state.bootstrap.settings;
+
+        const waRaw = String(s.WA_BISNIS || 'https://wa.me/message/2ETKADMNHBW6O1').trim();
+        if (waRaw.startsWith('http://') || waRaw.startsWith('https://')) {
+          document.getElementById('footerLinkWA').href = waRaw;
+          document.getElementById('footerTextWA').innerText = 'Chat WhatsApp';
+        } else {
+          const waNum = waRaw.replace(/[^0-9]/g, '');
+          document.getElementById('footerLinkWA').href = `https://wa.me/${waNum}?text=Halo%20Feri%20Voltase,%20saya%20ingin%20konsultasi.`;
+          document.getElementById('footerTextWA').innerText = waNum.startsWith('62') ? '0' + waNum.slice(2) : waNum;
+        }
+
+        document.getElementById('footerLinkIG').href = s.IG_URL || 'https://www.instagram.com/ferrvoltase_';
+        document.getElementById('footerTextIG').innerText = s.IG_USERNAME || '@ferrvoltase_';
+
+        if (s.AREA_LAYANAN) document.getElementById('infoArea').innerText = s.AREA_LAYANAN;
+        if (s.JAM_OPERASIONAL) document.getElementById('infoJam').innerText = s.JAM_OPERASIONAL;
+        if (s.GARANSI_LAYANAN) document.getElementById('infoGaransi').innerText = s.GARANSI_LAYANAN;
+        if (s.HERO_JUDUL) document.getElementById('heroJudul').innerText = s.HERO_JUDUL;
+        if (s.HERO_JUDUL_AKSEN !== undefined) document.getElementById('heroJudulAksen').innerText = s.HERO_JUDUL_AKSEN;
+        if (s.HERO_DESKRIPSI) document.getElementById('heroDeskripsi').innerText = s.HERO_DESKRIPSI;
+
+        renderCustomerLayanan();
+        renderCustomerFaq();
+        renderCustomerGallery();
+      } catch (err) {
+        console.warn('Gagal memuat data awal:', err);
+      }
+    }
+
+    function renderCustomerLayanan() {
+      const box = document.getElementById('custLayananContainer');
+      if (!box) return;
+      const items = state.bootstrap.layanan || [];
+      const colorMap = { amber: 'text-amber-400', sky: 'text-sky-400', emerald: 'text-emerald-400', rose: 'text-rose-400', white: 'text-white' };
+
+      const cards = items.map(srv => `
+        <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl">
+          <p class="font-bold ${colorMap[srv.Warna_Aksen] || 'text-amber-400'} text-sm">${esc(srv.Nama_Layanan)}</p>
+          <p class="text-white font-semibold mt-1">${esc(srv.Estimasi_Harga)}</p>
+          <p class="text-slate-400 mt-1">${esc(srv.Deskripsi)}</p>
+        </div>
+      `).join('');
+
+      box.innerHTML = (cards || `<div class="col-span-full text-slate-400 py-2">Belum ada daftar layanan.</div>`) + `
+        <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl flex flex-col justify-between">
+          <div>
+            <p class="font-bold text-white text-sm">Butuh Survei Khusus?</p>
+            <p class="text-slate-400 mt-1">Kirim keluhan Anda melalui form pemesanan untuk penawaran.</p>
+          </div>
+          <button onclick="switchCustomerTab('jasa')" class="mt-3 text-amber-400 font-bold text-left hover:underline">Pesan Jasa →</button>
+        </div>`;
+
+      const sel = document.getElementById('ordLayanan');
+      if (sel && items.length) {
+        sel.innerHTML = items.map(srv => `<option value="${esc(srv.Nama_Layanan)}">${esc(srv.Nama_Layanan)}</option>`).join('');
+      }
+    }
+
+    function renderCustomerFaq() {
+      const box = document.getElementById('custFaqContainer');
+      if (!box) return;
+      const items = state.bootstrap.faq || [];
+      box.innerHTML = items.length ? items.map(f => `
+        <div class="bg-slate-950 border border-slate-800 p-3.5 rounded-xl">
+          <p class="font-bold text-white">${esc(f.Pertanyaan)}</p>
+          <p class="text-slate-400 mt-1">${esc(f.Jawaban)}</p>
+        </div>`).join('') : `<div class="col-span-full text-slate-400 py-2">Belum ada pertanyaan umum.</div>`;
+    }
+
+    function toggleCustomerGallery(mode) {
+      state.custGalleryMode = mode;
+      document.getElementById('btnGalPortfolio').className = mode === 'portfolio' ? 'px-3.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold' : 'px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white';
+      document.getElementById('btnGalDrawings').className = mode === 'drawings' ? 'px-3.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold' : 'px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white';
+      renderCustomerGallery();
+    }
+
+    function renderCustomerGallery() {
+      const box = document.getElementById('custGalleryContainer');
+      const items = state.custGalleryMode === 'portfolio' ? state.bootstrap.portfolio : state.bootstrap.drawings;
+      if (!items || !items.length) {
+        box.innerHTML = `<div class="col-span-full bg-slate-900 border border-slate-800 p-8 rounded-2xl text-center text-sm text-slate-400">Belum ada data ${state.custGalleryMode === 'portfolio' ? 'portofolio' : 'gambar kerja'}.</div>`;
+        return;
+      }
+      box.innerHTML = items.map(item => {
+        const rawUrl = item.URL_Gambar || item.URL_File || '';
+        const href = safeUrl(rawUrl);
+        const isPdf = rawUrl.includes('drive.google.com/file/');
+        const preview = isPdf
+          ? `<div class="flex flex-col items-center justify-center text-sky-400 gap-1"><i data-lucide="file-text" class="w-10 h-10"></i><span class="text-xs font-bold">Dokumen PDF</span></div>`
+          : `<img src="${href}" alt="${esc(item.Judul_Proyek || item.Judul_Gambar)}" class="w-full h-full object-cover" onerror="this.style.display='none';">`;
+        return `
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div class="w-full h-44 bg-slate-950 flex items-center justify-center overflow-hidden">${preview}</div>
+            <div class="p-4 flex flex-col justify-between gap-3 flex-1">
+              <div>
+                <span class="text-[10px] bg-amber-400/20 text-amber-400 px-2 py-0.5 rounded-full font-semibold">${esc(item.Kategori || item.Kategori_Skema || 'Umum')}</span>
+                <h3 class="font-bold text-sm mt-2 text-white">${esc(item.Judul_Proyek || item.Judul_Gambar || '-')}</h3>
+                <p class="text-xs text-slate-400 mt-1 line-clamp-3">${esc(item.Deskripsi || item.Keterangan || '')}</p>
+              </div>
+              <a href="${href}" target="_blank" rel="noopener noreferrer" class="text-xs text-center bg-slate-800 hover:bg-slate-700 py-2 rounded-xl font-medium transition">${isPdf ? 'Buka Dokumen PDF' : 'Lihat Ukuran Penuh'}</a>
+            </div>
+          </div>`;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    async function handleOrderSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmitOrder');
+      btn.disabled = true;
+      const payload = {
+        website_url: document.getElementById('ordWebsite').value,
+        Nama_Pelanggan: document.getElementById('ordNama').value.trim(),
+        No_WA: document.getElementById('ordWA').value.trim(),
+        Jenis_Layanan: document.getElementById('ordLayanan').value,
+        Alamat_Lokasi: document.getElementById('ordAlamat').value.trim(),
+        Deskripsi_Keluhan: document.getElementById('ordKeluhan').value.trim()
+      };
+      showLoad('Mengirim pesanan...');
+      try {
+        const r = await callApi('submitOrder', payload);
+        hideLoad(); btn.disabled = false;
+        if (!r.success) return swalDark.fire('Gagal', r.message, 'error');
+        document.getElementById('formOrder').reset();
+        const orderId = r.data?.id || '-';
+        const waRaw = String(state.bootstrap.settings.WA_BISNIS || 'https://wa.me/message/2ETKADMNHBW6O1').trim();
+        const waTarget = (waRaw.startsWith('http://') || waRaw.startsWith('https://'))
+          ? waRaw
+          : `https://wa.me/${waRaw.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Halo Feri Voltase, saya baru pesan jasa:\nOrder ID: ${orderId}\nNama: ${payload.Nama_Pelanggan}\nLayanan: ${payload.Jenis_Layanan}`)}`;
+        swalDark.fire({
+          icon: 'success', title: 'Pesanan Terkirim!',
+          html: `Simpan ID Pesanan Anda: <b>${esc(orderId)}</b><br><span class="text-xs text-slate-400">Gunakan menu Cek Pesanan untuk memantau status.</span>`,
+          confirmButtonText: 'Konfirmasi ke WA Bisnis', showCancelButton: true, cancelButtonText: 'Tutup'
+        }).then(res => { if (res.isConfirmed) window.open(waTarget, '_blank'); });
+      } catch (err) { btn.disabled = false; handleFailure(err); }
+    }
+
+    async function handleTrackOrder(e) {
+      e.preventDefault();
+      const id = document.getElementById('trackOrderId').value.trim();
+      const box = document.getElementById('trackResult');
+      showLoad('Mencari status pesanan...');
+      try {
+        const r = await callApi('trackOrderStatus', id);
+        hideLoad(); box.classList.remove('hidden');
+        if (!r.success) { box.innerHTML = `<p class="text-rose-400 text-xs font-medium">${esc(r.message)}</p>`; return; }
+        const d = r.data;
+        const badgeColor = d.Status_Order === 'SELESAI' ? 'text-emerald-400' : d.Status_Order === 'BATAL' ? 'text-rose-400' : 'text-amber-400';
+        box.innerHTML = `
+          <p class="text-xs text-slate-400">Order ID: <b class="text-white font-mono">${esc(d.Order_ID)}</b></p>
+          <p class="text-xs text-slate-400">Layanan: <b class="text-white">${esc(d.Jenis_Layanan)}</b></p>
+          <p class="text-xs text-slate-400">Tanggal: <b class="text-white">${esc(String(d.Tanggal_Order).slice(0, 10))}</b></p>
+          <p class="text-xs text-slate-400">Status: <b class="${badgeColor}">${esc(d.Status_Order)}</b></p>`;
+      } catch (err) { handleFailure(err); }
+    }
+
+    function openLoginModal() {
+      swalDark.fire({
+        title: 'Akses Khusus Admin',
+        html: `<input id="loginEmail" type="email" class="swal2-input" placeholder="Email Admin"><input id="loginPass" type="password" class="swal2-input" placeholder="Password">`,
+        confirmButtonText: 'Masuk Panel Admin', showCancelButton: true, cancelButtonText: 'Batal',
+        preConfirm: () => {
+          const email = document.getElementById('loginEmail').value.trim();
+          const pass = document.getElementById('loginPass').value;
+          if (!email || !pass) return Swal.showValidationMessage('Email dan password wajib diisi!');
+          return { email, pass };
+        }
+      }).then(async res => {
+        if (!res.isConfirmed) return;
+        showLoad('Memverifikasi Admin...');
+        try {
+          const r = await callApi('loginUser', res.value.email, res.value.pass);
+          hideLoad();
+          if (!r.success) return swalDark.fire('Akses Ditolak', r.message, 'error');
+          state.token = r.data.token; state.user = r.data.user;
+          localStorage.setItem('fv_token', r.data.token);
+          localStorage.setItem('fv_user', JSON.stringify(r.data.user));
+          showAdminView();
+        } catch (err) { handleFailure(err); }
+      });
+    }
+
+    async function handleLogout() {
+      const currentToken = state.token;
+      showLoad('Keluar dari Panel Admin...');
+      try { await callApi('logoutUser', currentToken); } catch (e) {}
+      hideLoad();
+      localStorage.removeItem('fv_token'); localStorage.removeItem('fv_user');
+      state.token = null; state.user = null;
+      showCustomerView();
+    }
+
+    async function loadAdminDashboard() {
+      showLoad('Memuat Panel Admin...');
+      try {
+        const r = await callApi('getAdminDashboardData', state.token);
+        hideLoad();
+        if (!r.success) {
+          swalDark.fire('Sesi Berakhir', r.message, 'warning');
+          localStorage.removeItem('fv_token'); localStorage.removeItem('fv_user');
+          state.token = null; state.user = null;
+          return showCustomerView();
+        }
+        const d = r.data;
+        state.adminData = d;
+        document.getElementById('statMasuk').innerText = fmtRp(d.ringkasan.totalMasuk);
+        document.getElementById('statKeluar').innerText = fmtRp(d.ringkasan.totalKeluar);
+        document.getElementById('statSaldo').innerText = fmtRp(d.ringkasan.saldoBersih);
+
+        const st = d.settings || {};
+        document.getElementById('cfgWA').value = st.WA_BISNIS || '';
+        document.getElementById('cfgIGUser').value = st.IG_USERNAME || '';
+        document.getElementById('cfgIGUrl').value = st.IG_URL || '';
+        document.getElementById('cfgEmailNotif').value = st.EMAIL_NOTIF || '';
+        document.getElementById('cfgArea').value = st.AREA_LAYANAN || '';
+        document.getElementById('cfgJam').value = st.JAM_OPERASIONAL || '';
+        document.getElementById('cfgGaransi').value = st.GARANSI_LAYANAN || '';
+        document.getElementById('cfgHeroJudul').value = st.HERO_JUDUL || 'Solusi Kelistrikan &';
+        document.getElementById('cfgHeroAksen').value = st.HERO_JUDUL_AKSEN !== undefined ? st.HERO_JUDUL_AKSEN : 'Otomasi IoT';
+        document.getElementById('cfgHeroDesc').value = st.HERO_DESKRIPSI || '';
+
+        document.getElementById('adminKeuanganBody').innerHTML = d.keuangan.length ? d.keuangan.map(k => {
+          const notaLink = String(k.URL_Bukti_Nota || '').startsWith('http')
+            ? `<a href="${safeUrl(k.URL_Bukti_Nota)}" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline">Nota</a>` : '-';
+          return `<tr><td class="py-2.5 pr-4 font-mono text-slate-400">${esc(k.Transaksi_ID)}</td><td class="py-2.5 pr-4">${esc(String(k.Tanggal).slice(0, 10))}</td><td class="py-2.5 pr-4 font-bold ${k.Tipe === 'MASUK' ? 'text-emerald-400' : 'text-rose-400'}">${esc(k.Tipe)}</td><td class="py-2.5 pr-4">${esc(k.Kategori)}</td><td class="py-2.5 pr-4 font-mono">${fmtRp(k.Nominal)}</td><td class="py-2.5 pr-4">${notaLink}</td><td class="py-2.5 pr-4 text-slate-400">${esc(k.Keterangan || '-')}</td><td class="py-2.5"><button onclick="confirmDeleteRecord('Keuangan', '${esc(k.Transaksi_ID)}')" class="bg-rose-600/20 text-rose-400 hover:bg-rose-600 hover:text-white px-2 py-1 rounded-lg text-[11px]">Hapus</button></td></tr>`;
+        }).join('') : `<tr><td colspan="8" class="py-4 text-center text-slate-400">Belum ada transaksi.</td></tr>`;
+
+        document.getElementById('adminOrdersBody').innerHTML = d.orders.length ? d.orders.map(o => `
+          <tr><td class="py-2.5 pr-4 font-mono text-amber-400">${esc(o.Order_ID)}</td><td class="py-2.5 pr-4"><b>${esc(o.Nama_Pelanggan)}</b><br><span class="text-slate-400">${esc(o.No_WA)}</span></td><td class="py-2.5 pr-4"><b>${esc(o.Jenis_Layanan)}</b><br><span class="text-slate-400">${esc(o.Alamat_Lokasi)}</span></td><td class="py-2.5 pr-4"><select onchange="updateOrderStatus('${esc(o.Order_ID)}', this.value)" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px]"><option value="MENUNGGU" ${o.Status_Order === 'MENUNGGU' ? 'selected' : ''}>MENUNGGU</option><option value="DIPROSES" ${o.Status_Order === 'DIPROSES' ? 'selected' : ''}>DIPROSES</option><option value="SELESAI" ${o.Status_Order === 'SELESAI' ? 'selected' : ''}>SELESAI</option><option value="BATAL" ${o.Status_Order === 'BATAL' ? 'selected' : ''}>BATAL</option></select></td><td class="py-2.5 flex gap-1.5"><button onclick="openInvoiceModal('${esc(o.Order_ID)}', '${esc(o.Nama_Pelanggan)}')" class="bg-amber-400/20 text-amber-400 hover:bg-amber-400 hover:text-slate-950 px-2.5 py-1 rounded-lg text-[11px] font-semibold">Invoice PDF</button><button onclick="confirmDeleteRecord('Orders', '${esc(o.Order_ID)}')" class="bg-rose-600/20 text-rose-400 hover:bg-rose-600 hover:text-white px-2 py-1 rounded-lg text-[11px]">Hapus</button></td></tr>`).join('') : `<tr><td colspan="5" class="py-4 text-center text-slate-400">Belum ada pesanan masuk.</td></tr>`;
+
+        document.getElementById('adminInvoicesBody').innerHTML = d.invoices.length ? d.invoices.map(inv => `
+          <tr><td class="py-2.5 pr-4 font-mono text-amber-400">${esc(inv.Invoice_ID)}</td><td class="py-2.5 pr-4 font-mono text-slate-400">${esc(inv.Order_ID)}</td><td class="py-2.5 pr-4">${esc(inv.Nama_Pelanggan)}</td><td class="py-2.5 pr-4 font-mono">${fmtRp(inv.Total_Tagihan)}</td><td class="py-2.5 pr-4"><select onchange="handleUpdateInvoiceStatus('${esc(inv.Invoice_ID)}', this.value)" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px]"><option value="BELUM_LUNAS" ${inv.Status_Bayar === 'BELUM_LUNAS' ? 'selected' : ''}>BELUM LUNAS</option><option value="DP" ${inv.Status_Bayar === 'DP' ? 'selected' : ''}>DP</option><option value="LUNAS" ${inv.Status_Bayar === 'LUNAS' ? 'selected' : ''}>LUNAS</option></select></td><td class="py-2.5 flex gap-1.5"><a href="${safeUrl(inv.URL_PDF_Invoice)}" target="_blank" rel="noopener noreferrer" class="bg-sky-500/20 text-sky-400 px-2.5 py-1 rounded-lg text-[11px]">Buka PDF</a><button onclick="confirmDeleteRecord('Invoices', '${esc(inv.Invoice_ID)}')" class="bg-rose-600/20 text-rose-400 px-2 py-1 rounded-lg text-[11px]">Hapus</button></td></tr>`).join('') : `<tr><td colspan="6" class="py-4 text-center text-slate-400">Belum ada invoice dibuat.</td></tr>`;
+
+        document.getElementById('adminLayananBody').innerHTML = (d.layanan && d.layanan.length) ? d.layanan.map(srv => `
+          <tr><td class="py-2.5 pr-4 font-mono text-slate-400">${esc(srv.Urutan)}</td><td class="py-2.5 pr-4 font-semibold">${esc(srv.Nama_Layanan)}</td><td class="py-2.5 pr-4 text-amber-400">${esc(srv.Estimasi_Harga)}</td><td class="py-2.5 pr-4 text-slate-400 max-w-xs truncate">${esc(srv.Deskripsi)}</td><td class="py-2.5 flex gap-1.5"><button onclick="openLayananFormModal('${esc(srv.Layanan_ID)}')" class="bg-amber-400/20 text-amber-400 px-2 py-1 rounded-lg text-[11px]">Edit</button><button onclick="confirmDeleteRecord('Layanan', '${esc(srv.Layanan_ID)}')" class="bg-rose-600/20 text-rose-400 px-2 py-1 rounded-lg text-[11px]">Hapus</button></td></tr>`).join('') : `<tr><td colspan="5" class="py-4 text-center text-slate-400">Belum ada layanan.</td></tr>`;
+
+        document.getElementById('adminFaqBody').innerHTML = (d.faq && d.faq.length) ? d.faq.map(f => `
+          <tr><td class="py-2.5 pr-4 font-mono text-slate-400">${esc(f.Urutan)}</td><td class="py-2.5 pr-4 font-semibold max-w-xs truncate">${esc(f.Pertanyaan)}</td><td class="py-2.5 pr-4 text-slate-400 max-w-sm truncate">${esc(f.Jawaban)}</td><td class="py-2.5 flex gap-1.5"><button onclick="openFaqFormModal('${esc(f.FAQ_ID)}')" class="bg-amber-400/20 text-amber-400 px-2 py-1 rounded-lg text-[11px]">Edit</button><button onclick="confirmDeleteRecord('FAQ', '${esc(f.FAQ_ID)}')" class="bg-rose-600/20 text-rose-400 px-2 py-1 rounded-lg text-[11px]">Hapus</button></td></tr>`).join('') : `<tr><td colspan="4" class="py-4 text-center text-slate-400">Belum ada FAQ.</td></tr>`;
+
+        document.getElementById('adminPortfolioBody').innerHTML = d.portfolio.length ? d.portfolio.map(p => `
+          <tr><td class="py-2.5 pr-4 font-mono text-amber-400">${esc(p.Portfolio_ID)}</td><td class="py-2.5 pr-4 font-semibold">${esc(p.Judul_Proyek)}</td><td class="py-2.5 pr-4">${esc(p.Kategori)}</td><td class="py-2.5 pr-4"><a href="${safeUrl(p.URL_Gambar)}" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline">Lihat Foto</a></td><td class="py-2.5 flex gap-1.5"><button onclick="openEditPortfolioModal('${esc(p.Portfolio_ID)}')" class="bg-amber-400/20 text-amber-400 px-2 py-1 rounded-lg text-[11px]">Edit</button><button onclick="confirmDeleteRecord('Portfolio', '${esc(p.Portfolio_ID)}')" class="bg-rose-600/20 text-rose-400 px-2 py-1 rounded-lg text-[11px]">Hapus</button></td></tr>`).join('') : `<tr><td colspan="5" class="py-4 text-center text-slate-400">Belum ada portofolio.</td></tr>`;
+
+        document.getElementById('adminDrawingsBody').innerHTML = d.drawings.length ? d.drawings.map(dr => `
+          <tr><td class="py-2.5 pr-4 font-mono text-sky-400">${esc(dr.Drawing_ID)}</td><td class="py-2.5 pr-4 font-semibold">${esc(dr.Judul_Gambar)}</td><td class="py-2.5 pr-4">${esc(dr.Kategori_Skema)}</td><td class="py-2.5 pr-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${dr.Akses_Role === 'PUBLIK' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-400/20 text-amber-400'}">${esc(dr.Akses_Role)}</span></td><td class="py-2.5 pr-4"><a href="${safeUrl(dr.URL_File)}" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline">Buka File</a></td><td class="py-2.5 flex gap-1.5"><button onclick="openEditDrawingModal('${esc(dr.Drawing_ID)}')" class="bg-amber-400/20 text-amber-400 px-2 py-1 rounded-lg text-[11px]">Edit</button><button onclick="confirmDeleteRecord('Gambar_Kerja', '${esc(dr.Drawing_ID)}')" class="bg-rose-600/20 text-rose-400 px-2 py-1 rounded-lg text-[11px]">Hapus</button></td></tr>`).join('') : `<tr><td colspan="6" class="py-4 text-center text-slate-400">Belum ada gambar kerja.</td></tr>`;
+
+        const iotBox = document.getElementById('iotContainer');
+        iotBox.innerHTML = d.iot.length ? d.iot.map(dev => {
+          const isOn = dev.Status_Saklar === 'ON';
+          return `<div class="bg-slate-900 border ${isOn ? 'border-amber-400/60' : 'border-slate-800'} p-5 rounded-2xl flex flex-col justify-between gap-4"><div class="flex justify-between items-start gap-2"><div><h3 class="font-bold text-base">${esc(dev.Nama_Perangkat)}</h3><p class="text-xs text-slate-400">${esc(dev.Lokasi_Ruang || '-')}</p></div><span class="text-xs px-2 py-0.5 rounded-full ${isOn ? 'bg-amber-400/20 text-amber-400' : 'bg-slate-800 text-slate-400'}">${esc(dev.Nilai_Voltase || '220')}V</span></div><button onclick="toggleIoT('${esc(dev.Device_ID)}', '${isOn ? 'OFF' : 'ON'}')" class="w-full py-2.5 rounded-xl font-bold text-sm transition ${isOn ? 'bg-amber-400 text-slate-950 hover:bg-amber-300' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">${isOn ? '● MENYALA (Matikan)' : '○ MATI (Nyalakan)'}</button><div class="flex gap-2"><button onclick="openIoTFormModal('${esc(dev.Device_ID)}')" class="flex-1 text-xs bg-slate-800 hover:bg-slate-700 py-1.5 rounded-lg">Edit</button><button onclick="confirmDeleteRecord('IoT_Devices', '${esc(dev.Device_ID)}')" class="flex-1 text-xs bg-rose-600/20 text-rose-400 hover:bg-rose-600 hover:text-white py-1.5 rounded-lg">Hapus</button></div></div>`;
+        }).join('') : `<div class="col-span-full bg-slate-900 border border-slate-800 p-6 rounded-2xl text-center text-sm text-slate-400">Belum ada perangkat IoT. Klik Tambah Perangkat.</div>`;
+      } catch (err) { handleFailure(err); }
+    }
+
+    function createDropZoneHTML(idPrefix, allowPdf) {
+      const accept = allowPdf ? 'image/jpeg,image/png,application/pdf' : 'image/jpeg,image/png';
+      const label = allowPdf ? 'JPG, PNG, atau PDF' : 'JPG atau PNG';
+      return `<div id="${idPrefix}DropZone" class="mt-2 border-2 border-dashed border-slate-600 hover:border-amber-400 rounded-xl p-4 text-center cursor-pointer transition bg-slate-950/80"><input id="${idPrefix}FileInput" type="file" accept="${accept}" class="hidden"><div id="${idPrefix}Placeholder" class="space-y-1"><p class="text-xs font-semibold text-amber-400">Seret &amp; lepas (Drop) file ${label} di sini</p><p class="text-[11px] text-slate-400">atau klik untuk memilih file (maks. 5 MB)</p></div><img id="${idPrefix}Preview" class="hidden mx-auto max-h-32 rounded-lg object-contain border border-slate-700 mt-2"><p id="${idPrefix}FileName" class="hidden text-[11px] text-emerald-400 mt-1.5 font-medium truncate"></p></div>`;
+    }
+
+    function bindDropZone(idPrefix, allowPdf) {
+      selectedUploadFile = null;
+      const allowed = allowPdf ? ['image/jpeg', 'image/png', 'application/pdf'] : ['image/jpeg', 'image/png'];
+      const zone = document.getElementById(`${idPrefix}DropZone`);
+      const input = document.getElementById(`${idPrefix}FileInput`);
+      const preview = document.getElementById(`${idPrefix}Preview`);
+      const placeholder = document.getElementById(`${idPrefix}Placeholder`);
+      const fileNameEl = document.getElementById(`${idPrefix}FileName`);
+      const handleFile = (file) => {
+        if (!file) return;
+        if (!allowed.includes(file.type)) return Swal.showValidationMessage(allowPdf ? 'Format harus JPG, PNG, atau PDF!' : 'Format harus JPG atau PNG!');
+        if (file.size > 5 * 1024 * 1024) return Swal.showValidationMessage('Ukuran file maksimal 5 MB!');
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const dataUrl = e.target.result;
+          selectedUploadFile = { fileName: file.name, mimeType: file.type, base64: dataUrl.split(',')[1] };
+          placeholder.classList.add('hidden');
+          if (file.type === 'application/pdf') preview.classList.add('hidden');
+          else { preview.src = dataUrl; preview.classList.remove('hidden'); }
+          fileNameEl.innerText = `Siap upload: ${file.name}`;
+          fileNameEl.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      };
+      zone.addEventListener('click', () => input.click());
+      input.addEventListener('change', (e) => handleFile(e.target.files[0]));
+      zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('border-amber-400', 'bg-amber-400/10'); });
+      zone.addEventListener('dragleave', () => { zone.classList.remove('border-amber-400', 'bg-amber-400/10'); });
+      zone.addEventListener('drop', (e) => { e.preventDefault(); zone.classList.remove('border-amber-400', 'bg-amber-400/10'); handleFile(e.dataTransfer.files[0]); });
+    }
+
+    function openLayananFormModal(layananId) {
+      const existing = layananId ? (state.adminData.layanan || []).find(l => l.Layanan_ID === layananId) : null;
+      swalDark.fire({
+        title: existing ? 'Edit Layanan & Harga' : 'Tambah Layanan Baru',
+        html: `<input id="srvNama" class="swal2-input" value="${esc(existing?.Nama_Layanan || '')}" placeholder="Nama Layanan"><input id="srvHarga" class="swal2-input" value="${esc(existing?.Estimasi_Harga || '')}" placeholder="Estimasi (cth: Mulai Rp 75.000 / titik)"><textarea id="srvDesc" class="swal2-textarea" rows="2" placeholder="Deskripsi singkat">${esc(existing?.Deskripsi || '')}</textarea><select id="srvWarna" class="swal2-select"><option value="amber" ${(existing?.Warna_Aksen || 'amber') === 'amber' ? 'selected' : ''}>Kuning / Amber</option><option value="sky" ${existing?.Warna_Aksen === 'sky' ? 'selected' : ''}>Biru / Sky</option><option value="emerald" ${existing?.Warna_Aksen === 'emerald' ? 'selected' : ''}>Hijau / Emerald</option><option value="rose" ${existing?.Warna_Aksen === 'rose' ? 'selected' : ''}>Merah / Rose</option><option value="white" ${existing?.Warna_Aksen === 'white' ? 'selected' : ''}>Putih</option></select><input id="srvUrut" type="number" class="swal2-input" value="${esc(existing?.Urutan || ((state.adminData.layanan || []).length + 1))}" placeholder="Urutan">`,
+        confirmButtonText: 'Simpan', showCancelButton: true, cancelButtonText: 'Batal',
+        preConfirm: () => {
+          const Nama_Layanan = document.getElementById('srvNama').value.trim();
+          const Estimasi_Harga = document.getElementById('srvHarga').value.trim();
+          if (!Nama_Layanan || !Estimasi_Harga) return Swal.showValidationMessage('Nama layanan dan estimasi wajib diisi!');
+          return { Nama_Layanan, Estimasi_Harga, Deskripsi: document.getElementById('srvDesc').value.trim() || '-', Warna_Aksen: document.getElementById('srvWarna').value, Urutan: Number(document.getElementById('srvUrut').value) || 99 };
+        }
+      }).then(async res => {
+        if (!res.isConfirmed) return;
+        showLoad('Menyimpan layanan...');
+        try {
+          const r = await callApi('adminSaveData', state.token, 'Layanan', existing ? 'UPDATE' : 'CREATE', layananId || null, res.value);
+          hideLoad(); if (!r.success) return swalDark.fire('Gagal', r.message, 'error');
+          swalDark.fire({ icon: 'success', title: 'Layanan tersimpan!', timer: 1200, showConfirmButton: false });
+          loadAdminDashboard();
+        } catch (err) { handleFailure(err); }
+      });
+    }
+
+    function openFaqFormModal(faqId) {
+      const existing = faqId ? (state.adminData.faq || []).find(f => f.FAQ_ID === faqId) : null;
+      swalDark.fire({
+        title: existing ? 'Edit FAQ' : 'Tambah FAQ Baru',
+        html: `<input id="faqTanya" class="swal2-input" value="${esc(existing?.Pertanyaan || '')}" placeholder="Pertanyaan"><textarea id="faqJawab" class="swal2-textarea" rows="3" placeholder="Jawaban">${esc(existing?.Jawaban || '')}</textarea><input id="faqUrut" type="number" class="swal2-input" value="${esc(existing?.Urutan || ((state.adminData.faq || []).length + 1))}" placeholder="Urutan">`,
+        confirmButtonText: 'Simpan', showCancelButton: true, cancelButtonText: 'Batal',
+        preConfirm: () => {
+          const Pertanyaan = document.getElementById('faqTanya').value.trim();
+          const Jawaban = document.getElementById('faqJawab').value.trim();
+          if (!Pertanyaan || !Jawaban) return Swal.showValidationMessage('Pertanyaan dan jawaban wajib diisi!');
+          return { Pertanyaan, Jawaban, Urutan: Number(document.getElementById('faqUrut').value) || 99 };
+        }
+      }).then(async res => {
+        if (!res.isConfirmed) return;
+        showLoad('Menyimpan FAQ...');
+        try {
+          const r = await callApi('adminSaveData', state.token, 'FAQ', existing ? 'UPDATE' : 'CREATE', faqId || null, res.value);
+          hideLoad(); if (!r.success) return swalDark.fire('Gagal', r.message, 'error');
+          swalDark.fire({ icon: 'success', title: 'FAQ tersimpan!', timer: 1200, showConfirmButton: false });
+          loadAdminDashboard();
+        } catch (err) { handleFailure(err); }
+      });
+    }
+
+    function openAddPortfolioModal() {
+      swalDark.fire({
+        title: 'Tambah Portofolio Baru',
+        html: `<input id="prtJudul" class="swal2-input" placeholder="Judul Proyek"><input id="prtKat" class="swal2-input" placeholder="Kategori">${createDropZoneHTML('prt', false)}<textarea id="prtDesc" class="swal2-textarea" rows="2" placeholder="Deskripsi singkat"></textarea>`,
+        didOpen: () => bindDropZone('prt', false),
+        confirmButtonText: 'Upload & Simpan', showCancelButton: true, cancelButtonText: 'Batal',
+        preConfirm: () => {
+          const Judul_Proyek = document.getElementById('prtJudul').value.trim();
+          const Kategori = document.getElementById('prtKat').value.trim();
+          if (!Judul_Proyek || !Kategori) return Swal.showValidationMessage('Judul dan Kategori wajib diisi!');
+          if (!selectedUploadFile) return Swal.showValidationMessage('Pilih atau drop gambar JPG/PNG!');
+          return { fileData: selectedUploadFile, payload: { Judul_Proyek, Kategori, Deskripsi: document.getElementById('prtDesc').value.trim() || '-', Tanggal_Selesai: new Date().toISOString().slice(0, 10) } };
+        }
+      }).then(async res => {
+        if (!res.isConfirmed) return;
+        showLoad('Mengupload portofolio...');
+        try {
+          const r = await callApi('uploadAdminFileAndSave', state.token, 'Portfolio', res.value.fileData, res.value.payload);
+          hideLoad(); if (!r.success) return swalDark.fire('Gagal', r.message, 'error');
+          swalDark.fire({ icon: 'success', title: 'Portofolio tersimpan!', timer: 1200, showConfirmButton: false });
+          loadAdminDashboard();
+        } catch (err) { handleFailure(err); }
+      });
+    }
+
+    function openEditPortfolioModal(id) {
+      const item = state.adminData.portfolio.find(p => p.Portfolio_ID === id);
+      if (!item) return;
+      swalDark.fire({
+        title: 'Edit Portofolio',
+        html: `<input id="ePrtJudul" class="swal2-input" value="${esc(item.Judul_Proyek)}"><input id="ePrtKat" class="swal2-input" value="${esc(item.Kategori)}"><textarea id="ePrtDesc" class="swal2-textarea" rows="3">${esc(item.Deskripsi)}</textarea>`,
+        confirmButtonText: 'Simpan', showCancelButton: true, cancelButtonText: 'Batal',
+        preConfirm: () => ({ Judul_Proyek: document.getElementById('ePrtJudul').value.trim(), Kategori: document.getElementById('ePrtKat').value.trim(), Deskripsi: document.getElementById('ePrtDesc').value.trim() })
+      }).then(async res => {
+        if (!res.isConfirmed) return;
+        showLoad('Menyimpan...');
+        try {
+          const r = await callApi('adminSaveData', state.token, 'Portfolio', 'UPDATE', id, res.value);
+          hideLoad(); if (!r.success) return swalDark.fire('Gagal', r.message, 'error');
+          loadAdminDashboard();
+        } catch (err) { handleFailure(err); }
+      });
+    }
+
+    function openAddDrawingModal() {
+      swalDark.fire({
+        title: 'Tambah Gambar Kerja / Skema',
+        html: `<input id="drwJudul" class="swal2-input" placeholder="Judul Gambar"><input id="drwKat" class="swal2-input" placeholder="Kategori Skema">${createDropZoneHTML('drw', true)}<select id="drwAkses" class="swal2-select"><option value="PUBLIK">PUBLIK (Tampil ke Pelanggan)</option><option value="ADMIN">ADMIN SAJA (Privat di Drive)</option></select><textarea id="drwKet" class="swal2-textarea" rows="2" placeholder="Keterangan singkat"></textarea>`,
+        didOpen: () => bindDropZone('drw', true),
+        confirmButtonText: 'Upload & Simpan', showCancelButton: true, cancelButtonText: 'Batal',
+        preConfirm: () => {
+          const Judul_Gambar = document.getElementById('drwJudul').value.trim();
+          const Kategori_Skema = document.getElementById('drwKat').value.trim();
+          if (!Judul_Gambar || !Kategori_Skema) return Swal.showValidationMessage('Judul dan Kategori wajib diisi!');
+          if (!selectedUploadFile) return Swal.showValidationMessage('Pilih atau drop file JPG/PNG/PDF!');
+          return { fileData: selectedUploadFile, payload: { Judul_Gambar, Kategori_Skema, Akses_Role: document.getElementById('drwAkses').value, Keterangan: document.getElementById('drwKet').value.trim() || '-' } };
+        }
+      }).then(async res => {
+        if (!res.isConfirmed) return;
+        showLoad('Mengupload gambar kerja...');
+        try {
+          const r = await callApi('uploadAdminFileAndSave', state.token, 'Gambar_Kerja', res.value.fileData, res.value.payload);
+          hideLoad(); if (!r.success) return swalDark.fire('Gagal', r.message, 'error');
+          swalDark.fire({ icon: 'success', title: 'Gambar kerja tersimpan!', timer: 1200, showConfirmButton: false });
+          loadAdminDashboard();
+        } catch (err) { handleFailure(err); }
+      });
+    }
+
+    function openEditDrawingModal(id) {
+      const item = state.adminData.drawings.find(d => d.Drawing_ID === id);
+      if (!item) return;
+      swalDark.fire({
+        title: 'Edit Gambar Kerja',
+        html: `<input id="eDrwJudul" class="swal2-input" value="${esc(item.Judul_Gambar)}"><input id="eDrwKat" class="swal2-input" value="${esc(item.Kategori_Skema)}"><select id="eDrwAkses" class="swal2-select"><option value="PUBLIK" ${item.Akses_Role === 'PUBLIK' ? 'selected' : ''}>PUBLIK</option><option value="ADMIN" ${item.Akses_Role === 'ADMIN' ? 'selected' : ''}>ADMIN SAJA (Privat)</option></select><textarea id="eDrwKet" class="swal2-textarea" rows="2">${esc(item.Keterangan)}</textarea>`,
+        confirmButtonText: 'Simpan', showCancelButton: true, cancelButtonText: 'Batal',
+        preConfirm: () => ({ Judul_Gambar: document.getElementById('eDrwJudul').value.trim(), Kategori_Skema: document.getElementById('eDrwKat').value.trim(), Akses_Role: document.getElementById('eDrwAkses').value, Keterangan: document.getElementById('eDrwKet').value.trim() })
+      }).then(async res => {
+        if (!res.isConfirmed) return;
+        showLoad('Menyimpan...');
+        try {
+          const r = await callApi('adminSaveData', state.token, 'Gambar_Kerja', 'UPDATE', id, res.value);
+          hideLoad(); if (!r.success) return swalDark.fire('Gagal', r.message, 'error');
+          loadAdminDashboard();
+        } catch (err) { handleFailure(err); }
+      });
+    }
+
+    function openIoTFormModal(deviceId) {
+      const existing = deviceId ? state.adminData.iot.find(d => d.Device_ID === deviceId) : null;
+      swalDark.fire({
+        title: existing ? 'Edit Perangkat IoT' : 'Tambah Perangkat IoT',
+        html: `<input id="iotNama" class="swal2-input" value="${esc(existing?.Nama_Perangkat || '')}" placeholder="Nama Perangkat"><input id="iotRuang" class="swal2-input" value="${esc(existing?.Lokasi_Ruang || '')}" placeholder="Lokasi Ruang"><input id="iotApi" class="swal2-input" value="${esc(existing?.API_Endpoint || '')}" placeholder="URL Webhook / API (opsional)"><input id="iotVolt" type="number" class="swal2-input" value="${esc(existing?.Nilai_Voltase || '220')}" placeholder="Voltase">`,
+        confirmButtonText: 'Simpan', showCancelButton: true, cancelButtonText: 'Batal',
+        preConfirm: () => {
+          const Nama_Perangkat = document.getElementById('iotNama').value.trim();
+          if (!Nama_Perangkat) return Swal.showValidationMessage('Nama perangkat wajib diisi!');
+          return { Nama_Perangkat, Lokasi_Ruang: document.getElementById('iotRuang').value.trim() || '-', API_Endpoint: document.getElementById('iotApi').value.trim(), Nilai_Voltase: document.getElementById('iotVolt').value.trim() || '220', Status_Saklar: existing ? existing.Status_Saklar : 'OFF', Owner_User_ID: state.user?.userId || 'USR-001' };
+        }
+      }).then(async res => {
+        if (!res.isConfirmed) return;
+        showLoad('Menyimpan perangkat IoT...');
+        try {
+          const r = await callApi('adminSaveData', state.token, 'IoT_Devices', existing ? 'UPDATE' : 'CREATE', deviceId || null, res.value);
+          hideLoad(); if (!r.success) return swalDark.fire('Gagal', r.message, 'error');
+          loadAdminDashboard();
+        } catch (err) { handleFailure(err); }
+      });
+    }
+
+    async function toggleIoT(deviceId, newStatus) {
+      showLoad(`Mengubah status ke ${newStatus}...`);
+      try {
+        const r = await callApi('toggleIoTDevice', state.token, deviceId, newStatus);
+        hideLoad(); if (!r.success) return swalDark.fire('Gagal', r.message, 'error');
+        loadAdminDashboard();
+      } catch (err) { handleFailure(err); }
+    }
+
+    function openTrxModal() {
+      swalDark.fire({
+        title: 'Catat Transaksi Keuangan',
+        html: `<input id="trxTgl" type="date" class="swal2-input" value="${new Date().toISOString().slice(0, 10)}"><select id="trxTipe" class="swal2-select"><option value="MASUK">PEMASUKAN</option><option value="KELUAR">PENGELUARAN</option></select><input id="trxKat" class="swal2-input" placeholder="Kategori"><input id="trxNom" type="number" class="swal2-input" placeholder="Nominal"><input id="trxKet" class="swal2-input" placeholder="Keterangan">${createDropZoneHTML('nota', true)}`,
+        didOpen: () => bindDropZone('nota', true),
+        confirmButtonText: 'Simpan', showCancelButton: true, cancelButtonText: 'Batal',
+        preConfirm: () => {
+          const tanggal = document.getElementById('trxTgl').value;
+          const kategori = document.getElementById('trxKat').value.trim();
+          const nominal = document.getElementById('trxNom').value;
+          if (!tanggal || !kategori || !nominal || Number(nominal) <= 0) return Swal.showValidationMessage('Tanggal, kategori, dan nominal valid wajib diisi!');
+          return { fileData: selectedUploadFile, payload: { Tanggal: tanggal, Tipe: document.getElementById('trxTipe').value, Kategori: kategori, Nominal: Number(nominal), Order_ID: '-', Keterangan: document.getElementById('trxKet').value.trim() || '-', URL_Bukti_Nota: '-' } };
+        }
+      }).then(async res => {
+        if (!res.isConfirmed) return;
+        showLoad('Menyimpan transaksi...');
+        try {
+          const r = res.value.fileData
+            ? await callApi('uploadAdminFileAndSave', state.token, 'Keuangan', res.value.fileData, res.value.payload)
+            : await callApi('adminSaveData', state.token, 'Keuangan', 'CREATE', null, res.value.payload);
+          hideLoad(); if (!r.success) return swalDark.fire('Gagal', r.message, 'error');
+          swalDark.fire({ icon: 'success', title: 'Transaksi tersimpan!', timer: 1200, showConfirmButton: false });
+          loadAdminDashboard();
+        } catch (err) { handleFailure(err); }
+      });
+    }
+
+    async function updateOrderStatus(orderId, newStatus) {
+      showLoad('Memperbarui status...');
+      try {
+        const r = await callApi('adminSaveData', state.token, 'Orders', 'UPDATE', orderId, { Status_Order: newStatus });
+        hideLoad(); if (!r.success) return swalDark.fire('Gagal', r.message, 'error');
+        swalDark.fire({ icon: 'success', title: 'Status diperbarui', timer: 1100, showConfirmButton: false });
+      } catch (err) { handleFailure(err); }
+    }
+
+    function openInvoiceModal(orderId, nama) {
+      swalDark.fire({
+        title: `Invoice PDF: ${nama}`,
+        html: `<input id="invTotal" type="number" class="swal2-input" placeholder="Total Tagihan (Rp)"><select id="invStatus" class="swal2-select"><option value="BELUM_LUNAS">BELUM LUNAS</option><option value="DP">DP</option><option value="LUNAS">LUNAS</option></select><label class="flex items-center gap-2 text-xs text-slate-300 mt-3 cursor-pointer justify-center"><input type="checkbox" id="invAutoKeu" checked> Otomatis catat ke Keuangan jika LUNAS</label>`,
+        confirmButtonText: 'Buat PDF', showCancelButton: true, cancelButtonText: 'Batal',
+        preConfirm: () => {
+          const total = document.getElementById('invTotal').value;
+          if (!total || Number(total) <= 0) return Swal.showValidationMessage('Masukkan nominal tagihan yang valid!');
+          return { total: Number(total), status: document.getElementById('invStatus').value, autoKeu: document.getElementById('invAutoKeu').checked };
+        }
+      }).then(async res => {
+        if (!res.isConfirmed) return;
+        showLoad('Membuat Invoice PDF...');
+        try {
+          const r = await callApi('generateInvoicePDF', state.token, orderId, res.value.total, res.value.status, res.value.autoKeu);
+          hideLoad(); if (!r.success) return swalDark.fire('Gagal', r.message, 'error');
+          swalDark.fire({ icon: 'success', title: 'Invoice PDF Selesai!', html: `No: <b>${esc(r.data.invoiceId)}</b><br><a href="${safeUrl(r.data.pdfUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block mt-3 px-4 py-2 bg-amber-400 text-slate-950 rounded-lg text-sm font-bold">Buka / Unduh PDF</a>` });
+          loadAdminDashboard();
+        } catch (err) { handleFailure(err); }
+      });
+    }
+
+    async function handleUpdateInvoiceStatus(invoiceId, newStatus) {
+      const autoKeu = newStatus === 'LUNAS';
+      showLoad('Memperbarui status invoice...');
+      try {
+        const r = await callApi('updateInvoiceStatus', state.token, invoiceId, newStatus, autoKeu);
+        hideLoad(); if (!r.success) return swalDark.fire('Gagal', r.message, 'error');
+        swalDark.fire({ icon: 'success', title: autoKeu ? 'Lunas & tercatat di Keuangan!' : 'Status diperbarui', timer: 1400, showConfirmButton: false });
+        loadAdminDashboard();
+      } catch (err) { handleFailure(err); }
+    }
+
+    function confirmDeleteRecord(sheetName, recordId) {
+      swalDark.fire({
+        icon: 'warning', title: 'Hapus data ini?', text: `Data ${recordId} akan dihapus.`,
+        showCancelButton: true, confirmButtonColor: '#e11d48', confirmButtonText: 'Ya, Hapus!', cancelButtonText: 'Batal'
+      }).then(async res => {
+        if (!res.isConfirmed) return;
+        showLoad('Menghapus data...');
+        try {
+          const r = await callApi('adminSaveData', state.token, sheetName, 'DELETE', recordId, {});
+          hideLoad(); if (!r.success) return swalDark.fire('Gagal', r.message, 'error');
+          loadAdminDashboard();
+        } catch (err) { handleFailure(err); }
+      });
+    }
+
+    async function handleSaveSettings(e) {
+      e.preventDefault();
+      const obj = {
+        WA_BISNIS: document.getElementById('cfgWA').value.trim(),
+        IG_USERNAME: document.getElementById('cfgIGUser').value.trim(),
+        IG_URL: document.getElementById('cfgIGUrl').value.trim(),
+        EMAIL_NOTIF: document.getElementById('cfgEmailNotif').value.trim(),
+        AREA_LAYANAN: document.getElementById('cfgArea').value.trim(),
+        JAM_OPERASIONAL: document.getElementById('cfgJam').value.trim(),
+        GARANSI_LAYANAN: document.getElementById('cfgGaransi').value.trim(),
+        HERO_JUDUL: document.getElementById('cfgHeroJudul').value.trim(),
+        HERO_JUDUL_AKSEN: document.getElementById('cfgHeroAksen').value.trim(),
+        HERO_DESKRIPSI: document.getElementById('cfgHeroDesc').value.trim()
+      };
+      showLoad('Menyimpan pengaturan...');
+      try {
+        const r = await callApi('adminSaveSettings', state.token, obj);
+        hideLoad(); if (!r.success) return swalDark.fire('Gagal', r.message, 'error');
+        swalDark.fire({ icon: 'success', title: 'Pengaturan tersimpan!', timer: 1300, showConfirmButton: false });
+        loadBootstrapData();
+      } catch (err) { handleFailure(err); }
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      const oldP = document.getElementById('pwdOld').value;
+      const newP = document.getElementById('pwdNew').value;
+      const newE = document.getElementById('pwdNewEmail').value.trim();
+      showLoad('Memperbarui kredensial...');
+      try {
+        const r = await callApi('changeAdminPassword', state.token, oldP, newP, newE);
+        hideLoad(); if (!r.success) return swalDark.fire('Gagal', r.message, 'error');
+        document.getElementById('pwdOld').value = '';
+        document.getElementById('pwdNew').value = '';
+        document.getElementById('pwdNewEmail').value = '';
+        swalDark.fire({ icon: 'success', title: r.message, timer: 1500, showConfirmButton: false });
+      } catch (err) { handleFailure(err); }
+    }
+  </script>
+</body>
+</html>
