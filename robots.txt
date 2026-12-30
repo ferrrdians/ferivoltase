@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ferrrdians.github.io/ferivoltase/sitemap.xml
